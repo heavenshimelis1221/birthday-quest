@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+<style>
+
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050816;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* FIX 1: Allows container to grow if screen is small */
+    min-height: 100vh; 
+    /* FIX 2: Prevent aggressive clipping */
+    padding: 20px 0; 
+}
+
+#container {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+}
+
+h1 {
+    /* FIX 3: Scalable font sizing */
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    margin-bottom: 15px;
+    color: #FFD93D;
+    animation: pop 2s infinite;
+}
+
+#subtitle {
+    font-size: clamp(1.2rem, 2vw, 1.75rem);
+    margin-bottom: 25px;
+    color: #dddddd;
+}
+
+#cake {
+    /* FIX 4: Brought down from 170px so it fits smaller viewports */
+    font-size: clamp(5rem, 12vw, 8rem); 
+    margin: 15px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+#message {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 2s;
+}
+
+.line {
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    margin: 10px 0;
+}
+
+.highlight {
+    color: #FFD93D;
+    font-weight: bold;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: #ff4f81;
+    color: white;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff4f81;
+}
+
+/* Animations remain the same */
+@keyframes pop { 50% { transform: scale(1.02); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes fadeIn { to { opacity: 1; } }
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<h1>🎉 Happy Birthday! 🎉</h1>
+
+<p id="subtitle">
+Today is all about celebrating you.
+</p>
+
+<div id="cake">
+🎂
+</div>
+
+<div id="message">
+
+<p class="line">
+Congratulations! 🎉
+</p>
+
+<p class="line">
+You completed the Birthday Quest.
+</p>
+
+<p class="line">
+Every challenge...
+Every command...
+Every click...
+</p>
+
+<p class="line">
+has been leading to this moment.
+</p>
+
+<p class="line highlight">
+But there's still one final surprise waiting...
+</p>
+
+<button id="surpriseBtn">
+✨ Open Final Surprise
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const button = document.getElementById("surpriseBtn");
+
+button.addEventListener("click", ()=>{
+
+    document.body.style.transition="1s";
+
+    document.body.style.opacity="0";
+
+    setTimeout(()=>{
+
+        window.location="letter.html";
+
+    },1000);
+
+});
+
+</script>
+
+</body>
+
+</html>
+

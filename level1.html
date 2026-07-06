@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identity Check</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    font-family:Consolas, monospace;
+    color:white;
+
+    background:
+        linear-gradient(
+            rgba(5,8,22,0.70),
+            rgba(5,8,22,0.70)
+        ),
+        url("background.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    overflow:hidden;
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:40px;
+    color:#b8ffd8;
+}
+
+button{
+    width:280px;
+    padding:18px;
+    margin:12px;
+    background:transparent;
+    color:#00ff99;
+    border:2px solid #00ff99;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#00ff99;
+    color:#050816;
+    transform:scale(1.05);
+}
+
+#message{
+    margin-top:30px;
+    font-size:22px;
+    min-height:30px;
+}
+</style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>🔒 Identity Verification</h1>
+        
+        <p>Select your identity to continue.</p>
+        
+        <button onclick="check('developer')">
+        👩‍💻 I'm a Developer
+        </button>
+        
+        <button onclick="check('bug')">
+        🐞 I'm a Bug Creator
+        </button>
+        
+        <button onclick="check('coffee')">
+        ☕ I'm a Coffee Machine
+        </button>
+        
+        <div id="message"></div>
+        
+        </div>
+
+<script>
+
+function check(answer){
+
+const msg=document.getElementById("message");
+
+if(answer==="developer"){
+
+msg.innerHTML="✅ Identity Verified!";
+
+setTimeout(()=>{
+window.location="terminal.html";
+},2000);
+
+}
+else if(answer==="bug"){
+
+msg.innerHTML="😂 Nice try! Bugs aren't allowed.";
+
+}
+else{
+
+msg.innerHTML="☕ Coffee detected... Developers approved.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

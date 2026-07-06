@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+    background: black;
+    color: #00ff88;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+#app {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    display: none;
+    text-align: center;
+    width: 100%;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* subtle glow */
+h1 {
+    text-shadow: 0 0 10px #00ff88;
+}
